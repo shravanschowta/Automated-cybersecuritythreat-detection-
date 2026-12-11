@@ -1,0 +1,77 @@
+{
+  "name": "Rate Limit Demo - Trusted Generator",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "2e8b3db7-0c79-4f4f-9f22-06c11e838ee9",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        260,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return Array.from({ length: 11 }, (_, index) => ({ json: { attempt: index + 1 } }));"
+      },
+      "id": "fc0ad3b7-05ea-4c33-9af0-9e7dc7958780",
+      "name": "Create 11 Requests",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ 'http://host.docker.internal:8080/demo?attempt=' + $json.attempt }}",
+        "options": {}
+      },
+      "id": "9559b63b-0b6b-47fc-9e31-61eaeea529ec",
+      "name": "Send Request",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        700,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Create 11 Requests",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create 11 Requests": {
+      "main": [
+        [
+          {
+            "node": "Send Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "c0bbda17-d795-42da-b5c0-7cc234ac2a00",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": []
+}
